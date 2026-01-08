@@ -1,0 +1,19 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "dependencies": {
+    "mime-db": "^1.52.0",
+    "mime-types": "^2.1.35"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "dev": "node app.js",
+    "start":"nodemon app.js"
+  },
+  "keywords": [],
+  "author": "Sudip Khatiwada",
+  "license": "ISC",
+  "type": "module"
+}
