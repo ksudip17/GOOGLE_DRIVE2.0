@@ -2,12 +2,13 @@ import { useEffect, useState } from "react";
 import "./App.css";
 
 function App() {
+  const URL = "http://localhost:8080"
   const [directoryItems, setDirectoryItems] = useState([]);
   const [progress, setProgress] = useState(0);
   const [newFilename, setNewFilename] = useState("");
 
   async function getDirectoryItems() {
-    const response = await fetch("http://localhost:8080");
+    const response = await fetch(URL);
     const data = await response.json();
     setDirectoryItems(data);
   }
@@ -18,7 +19,7 @@ function App() {
   async function uploadFile(e) {
     const file = e.target.files[0];
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "http://localhost:8080", true);
+    xhr.open("POST", URL, true);
     xhr.setRequestHeader("filename", file.name);
     xhr.addEventListener("load", () => {
       console.log(xhr.response);
@@ -32,7 +33,7 @@ function App() {
   }
 
   async function handleDelete(filename) {
-    const response = await fetch("http://localhost:8080/delete", {
+    const response = await fetch(URL, {
       method: "DELETE",
       body: filename,
     });
@@ -48,7 +49,7 @@ function App() {
 
   async function saveFilename(oldFilename) {
     setNewFilename(oldFilename);
-    const response = await fetch("http://localhost:8080", {
+    const response = await fetch(URL, {
       method: "PATCH",
       body: JSON.stringify({ oldFilename, newFilename }),
     });
@@ -70,17 +71,13 @@ function App() {
       <p>Progress: {progress}%</p>
       {directoryItems.map((item, i) => (
         <div key={i}>
-          {item} <a href={`http://localhost:8080/${item}?action=open`}>Open</a>{" "}
-          <a href={`http://localhost:8080/${item}?action=download`}>Download</a>
+          {item}
+          <a href={`${URL}/${item}?action=open`}>Open</a>
+          {" "}
+          <a href={`${URL}/${item}?action=download`}>Download</a>
           <button onClick={() => renameFile(item)}>Rename</button>
           <button onClick={() => saveFilename(item)}>Save</button>
-          <button
-            onClick={() => {
-              handleDelete(item);
-            }}
-          >
-            Delete
-          </button>
+          <button onClick={() => handleDelete(item)}>Delete</button>
           <br />
         </div>
       ))}
